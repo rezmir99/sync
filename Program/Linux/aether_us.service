@@ -7,7 +7,7 @@ Wants=network-online.target
 WorkingDirectory=%h/bin
 ExecStart=%h/bin/aether \
   --psiphon-only \
-  --psiphon-bind 127.0.0.1:10819 \
+  --bind 127.0.0.1:10819 \
   --psiphon-mode auto \
   --psiphon-region US \
   --psiphon-server-entries shipped-list
