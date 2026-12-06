@@ -1,0 +1,18 @@
+[Unit]
+Description=Aether Psiphon Proxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/root/aether
+ExecStart=%h/bin/aether \
+  --psiphon-only \
+  --psiphon-bind 127.0.0.1:10819 \
+  --psiphon-mode auto \
+  --psiphon-region US \
+  --psiphon-server-entries shipped-list
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
