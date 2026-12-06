@@ -4,7 +4,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
-WorkingDirectory=/root/aether
+WorkingDirectory=%h/bin
 ExecStart=%h/bin/aether \
   --psiphon-only \
   --psiphon-bind 127.0.0.1:10819 \
