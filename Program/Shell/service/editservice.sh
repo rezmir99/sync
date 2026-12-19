@@ -11,7 +11,7 @@ OPTIND=1; while getopts :c opt; do
 	esac
 done; shift "$((OPTIND-1))"
 
-servicepath="/etc/systemd/system/$1.service"
+servicepath="/etc/systemd/system/$1"
 servicename=$1
 [ -s "$servicepath" ] || { echo "no service specified/defined"; exit 1; }
 [ "$clean" = true ] && truncate -s 0 "$servicepath"
@@ -19,5 +19,5 @@ servicename=$1
 sudo nano "$servicepath"
 
 sudo systemctl daemon-reload
-sudo systemctl enable  $servicename.service
-sudo systemctl restart $servicename.service
+sudo systemctl enable  $servicename
+sudo systemctl restart $servicename
